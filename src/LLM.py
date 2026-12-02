@@ -1,16 +1,11 @@
-from langchain_huggingface import HuggingFaceEndpoint,ChatHuggingFace
+from langchain_groq import ChatGroq
 
 
 def create_llm():
-    llm = HuggingFaceEndpoint(
-       repo_id = "openai/gpt-oss-120b",
-       task = "conversational",
-       max_new_tokens=512,
-       temperature= 0.1,
-       provider= "auto",
-       timeout = 120
+    
+    chat_llm = ChatGroq(
+        model="qwen/qwen3.8-27b",
+        temperature=0.1
     )
-
-    chat_llm = ChatHuggingFace(llm=llm)
 
     return chat_llm
